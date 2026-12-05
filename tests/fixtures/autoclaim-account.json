@@ -1,0 +1,75 @@
+{
+ "network": "testnet",
+ "account": "ra6xvADhAEefr7GpZnMsxYufVtRe3c3on4",
+ "account_objects": {
+  "account": "ra6xvADhAEefr7GpZnMsxYufVtRe3c3on4",
+  "account_objects": [
+   {
+    "Account": "ra6xvADhAEefr7GpZnMsxYufVtRe3c3on4",
+    "Flags": 0,
+    "Hooks": [
+     {
+      "Hook": {
+       "HookHash": "C37F46E60A3F5D7924E76AC41F8AFA7B65128D71D9459AD5B4E942C2D6638BE4"
+      }
+     }
+    ],
+    "LedgerEntryType": "Hook",
+    "OwnerNode": "0",
+    "PreviousTxnID": "FA025001814ED0C94EDE968D446CEC19AE21D1D716AC7D64A4654977518436DB",
+    "PreviousTxnLgrSeq": 14648063,
+    "index": "2386004625860CBF3F57B89F28D2D729DEEFF948AC3F82AC92A339CCE340E5D7"
+   }
+  ],
+  "ledger_hash": "9846F1261E1B782105A42DA8B4D1E370407AB34223182DF4B345059105A5711A",
+  "ledger_index": 14648333,
+  "status": "success",
+  "validated": true
+ },
+ "account_info": {
+  "account_data": {
+   "Account": "ra6xvADhAEefr7GpZnMsxYufVtRe3c3on4",
+   "AccountIndex": "c70f",
+   "Balance": "998936681",
+   "Flags": 33554432,
+   "HookNamespaces": [
+    "8DE24B055B0032114B5C74544CC626FFE2DE431EBB8A649E96D2208B5E41F7D0"
+   ],
+   "HookStateCount": 1,
+   "LedgerEntryType": "AccountRoot",
+   "OwnerCount": 2,
+   "PreviousTxnID": "78C306A894A36F54A25E7F91E2D27054A15FE5BB5D7A89311F8253A9C3D4F69E",
+   "PreviousTxnLgrSeq": 14648185,
+   "RewardAccumulator": "ab5c",
+   "RewardLgrFirst": 14648067,
+   "RewardLgrLast": 14648111,
+   "RewardTime": 849765850,
+   "Sequence": 849765826,
+   "TouchCount": "c",
+   "index": "7F726D9D0CE1E89CBBABF2D3F27515B51075046B6A0E214D947A166A59B45079"
+  },
+  "account_flags": {
+   "allowTrustLineClawback": false,
+   "defaultRipple": false,
+   "depositAuth": false,
+   "disableMasterKey": false,
+   "disallowIncomingCheck": false,
+   "disallowIncomingNFTokenOffer": false,
+   "disallowIncomingPayChan": false,
+   "disallowIncomingRemit": false,
+   "disallowIncomingTrustline": false,
+   "disallowIncomingXRP": false,
+   "globalFreeze": false,
+   "noFreeze": false,
+   "passwordSpent": false,
+   "requireAuthorization": false,
+   "requireDestinationTag": false,
+   "tshCollect": true,
+   "uriTokenIssuer": false
+  },
+  "ledger_hash": "B1173CB464143F05372F919048EE777367AF72C0B9E3C32F8F763C6FED24F132",
+  "ledger_index": 14648334,
+  "status": "success",
+  "validated": true
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "network": "testnet",
+ "account": "rnyzrnf8yKecAjoF7Q9eEomrDfG9HRpeFk",
+ "account_objects": {
+  "account": "rnyzrnf8yKecAjoF7Q9eEomrDfG9HRpeFk",
+  "account_objects": [
+   {
+    "Account": "rnyzrnf8yKecAjoF7Q9eEomrDfG9HRpeFk",
+    "Flags": 0,
+    "Hooks": [
+     {
+      "Hook": {
+       "HookHash": "166F9046536385B625C4CEE072984384019420657A7DFEC0040D4BAAFD80928D"
+      }
+     }
+    ],
+    "LedgerEntryType": "Hook",
+    "OwnerNode": "0",
+    "PreviousTxnID": "789B4F20C0CADF4B5D48BBE0A37D95917F29233CC89100FD5E8BE4AD2BD7AFEC",
+    "PreviousTxnLgrSeq": 14647544,
+    "index": "F1D40C3779BCC597777A1069A1D04DEF051D385AB9A261D3A2B530DC85FBF92F"
+   }
+  ],
+  "ledger_hash": "B1173CB464143F05372F919048EE777367AF72C0B9E3C32F8F763C6FED24F132",
+  "ledger_index": 14648334,
+  "status": "success",
+  "validated": true
+ },
+ "account_info": {
+  "account_data": {
+   "Account": "rnyzrnf8yKecAjoF7Q9eEomrDfG9HRpeFk",
+   "AccountIndex": "c703",
+   "Balance": "1000000000",
+   "Flags": 0,
+   "LedgerEntryType": "AccountRoot",
+   "OwnerCount": 1,
+   "PreviousTxnID": "182E2116C6A2160F7F28F438B80386047B8F871D5A2DD48DAC3F9A26EEB8F3F8",
+   "PreviousTxnLgrSeq": 14647546,
+   "Sequence": 849764051,
+   "TouchCount": "2",
+   "index": "0D4A117B52E76A22B9D6D561759E3AA4D0A7A0E2C3C5FDDAC06720C4E2BFDF6B"
+  },
+  "account_flags": {
+   "allowTrustLineClawback": false,
+   "defaultRipple": false,
+   "depositAuth": false,
+   "disableMasterKey": false,
+   "disallowIncomingCheck": false,
+   "disallowIncomingNFTokenOffer": false,
+   "disallowIncomingPayChan": false,
+   "disallowIncomingRemit": false,
+   "disallowIncomingTrustline": false,
+   "disallowIncomingXRP": false,
+   "globalFreeze": false,
+   "noFreeze": false,
+   "passwordSpent": false,
+   "requireAuthorization": false,
+   "requireDestinationTag": false,
+   "tshCollect": false,
+   "uriTokenIssuer": false
+  },
+  "ledger_hash": "9481EFE48B5F69AC103E5DCBD73DC8947476A1988338B94EA90658530B09FD4E",
+  "ledger_index": 14648335,
+  "status": "success",
+  "validated": true
+ }
+}

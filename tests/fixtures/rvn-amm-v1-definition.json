@@ -1,0 +1,118 @@
+{
+ "network": "mainnet",
+ "hook_hash": "834741D6864C005D03AA82CCA6ECABA133B9016688E71A02E4A443707367A0E3",
+ "ledger_entry": {
+  "Fee": "59920",
+  "Flags": 0,
+  "HookApiVersion": 0,
+  "HookCallbackFee": "2272",
+  "HookHash": "834741D6864C005D03AA82CCA6ECABA133B9016688E71A02E4A443707367A0E3",
+  "HookNamespace": "6691371A7C9EF8FAEC827FEA73FDA53E5A92DBB7FA42352B470595883D6A8744",
+  "HookOn": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF77FFFFFFFFFFFFFFFFFBFFFFE",
+  "HookParameters": [
+   {
+    "HookParameter": {
+     "HookParameterName": "41444D494E",
+     "HookParameterValue": "0A9598483C971B13A5A2AB0C44CDBCD0A56EB315"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "414D4D5F4C505F435552",
+     "HookParameterValue": "454C50"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "434F52454E53",
+     "HookParameterValue": "F8951F87DA2CCF6C5A5E353D457CFE1E6CA3B595521BEAB2ECEAF8B1A7ABC67B"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "435552",
+     "HookParameterValue": "455652"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "44414F5F425053",
+     "HookParameterValue": "00000683"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "44414F5F44455354",
+     "HookParameterValue": "0A9598483C971B13A5A2AB0C44CDBCD0A56EB315"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "44414F5F4D494E",
+     "HookParameterValue": "00000000000F4240"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "464545425053",
+     "HookParameterValue": "0000001E"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "495353554552",
+     "HookParameterValue": "A3B6B1B61181DB9C81EED4F3D5109F6CFC31109B"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D41585F52494F55",
+     "HookParameterValue": "0000000000000000"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D41585F52584148",
+     "HookParameterValue": "0000000000000000"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D41585F544F5458",
+     "HookParameterValue": "0000000000000000"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D41585F544F5459",
+     "HookParameterValue": "0000000000000000"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D494E494F55",
+     "HookParameterValue": "00000000000186A0"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D494E584148",
+     "HookParameterValue": "00000000000186A0"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "464545434359",
+     "HookParameterValue": "00000000"
+    }
+   }
+  ],
+  "HookSetTxnID": "B3A4911DD986CC79F0689CF02CEAEA5A9E5EAFC10E8E2C70734F1736BD8E25BD",
+  "LedgerEntryType": "HookDefinition",
+  "PreviousTxnID": "4D976681317AA9887384E8E136395EBC52C28F5F1D93745FB101D7887E574B9B",
+  "PreviousTxnLgrSeq": 27584172,
+  "ReferenceCount": "2",
+  "index": "63FA848FE526B5DBD8F184F836855E787D9EF9E13F43A1133DC0D5F2BCDC50A5",
+  "CreateCodeBytes": 57623
+ }
+}

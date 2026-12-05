@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""xahau-hooks v0.1.0 — companion CLI for the Xahau Hooks Skill.
+
+Reads + build tooling for Xahau Hooks. This program:
+
+* NEVER installs a hook on mainnet and NEVER holds a mainnet key.
+  inspect / verify / explain are read-only JSON-RPC on either network.
+* Builds hooks locally with hooks-compiler into a TEMP directory —
+  the .wasm is hashed and deleted, never written into this repo.
+* Scaffolds new hook projects from templates/hook-project.
+* Testnet installs live in tools/install-testnet.js, which hard-
+  refuses every network except Xahau testnet (NetworkID 21338).
+
+Commands:
+  inspect <account> [--network]   what hooks are installed, decoded
+  verify  <account> [--network]   each hook's registry evidence class
+  explain <account|hash> [--network]  plain-language hook summary
+  registry                        list the known-hooks registry
+  scaffold <dir>                  start a new hook project
+  build <source.c>                compile; print size + hashes
+  version                         print the skill version
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hooks_common as H
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+INCLUDE_DIR = REPO_ROOT / "templates" / "hook-project" / "include"
+TEMPLATE_DIR = REPO_ROOT / "templates" / "hook-project"
+HOOKS_COMPILER_VERSION = "0.2.0"
+
+
+def die(msg, code=2):
+    print(f"error: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+# ------------------------------------------------------------- rendering
+
+def _params_lines(params):
+    lines = []
+    for p in params:
+        name = p["name_ascii"] or p["name"]
+        value = p["value"]
+        shown = value if len(value) <= 66 else value[:66] + "…"
+        extra = f"  (ascii: {p['value_ascii']})" if p["value_ascii"] else ""
+        lines.append(f"      {name} = {shown}{extra}")
+    return lines
+
+
+def _definition_lines(definition, warning=None):
+    lines = []
+    if definition is None:
+        if warning:
+            lines.append(f"    HookDefinition: could not be fetched "
+                         f"({warning}) — triggers not decoded")
+        else:
+            lines.append("    HookDefinition: NOT FOUND on this network")
+        return lines
+    fires = H.hookon_names(definition["HookOn"])
+    lines.append(f"    fires on: {', '.join(fires)}")
+    lines.append(f"    HookOn (computed decode): {definition['HookOn']}")
+    lines.append(f"    namespace: {definition.get('HookNamespace')}")
+    dflags = definition.get("Flags") or 0
+    fnames = H.flag_names(dflags)
+    lines.append(f"    definition flags: {dflags}"
+                 + (f" ({', '.join(fnames)})" if fnames else ""))
+    code_bytes = (len(definition["CreateCode"]) // 2
+                  if definition.get("CreateCode")
+                  else definition.get("CreateCodeBytes", 0))
+    lines.append(f"    HookApiVersion: {definition.get('HookApiVersion')}"
+                 f" · CreateCode: {code_bytes} bytes"
+                 f" · set by tx: {definition.get('HookSetTxnID')}")
+    return lines
+
+
+def render_inspect(collected):
+    lines = [f"account: {collected['account']}  ({collected['network']})"]
+    lines.append(f"account flags: {collected['account_flags']}"
+                 f" · asfTshCollect (Cron collect): "
+                 f"{'ON' if collected['tsh_collect'] else 'off'}")
+    if collected["hook_namespaces"]:
+        lines.append(f"hook namespaces: {', '.join(collected['hook_namespaces'])}")
+    lines.append(f"hook state entries: {collected['hook_state_count'] or 0}")
+    if not collected["installs"]:
+        lines.append("no hooks installed on this account")
+        return "\n".join(lines)
+    for inst in collected["installs"]:
+        reg = inst["registry"]
+        ident = (f"{reg['id']} — {reg['name']} [{reg['evidence']}]"
+                 if reg else "UNKNOWN (not in the known-hooks registry)")
+        lines.append(f"  slot {inst['slot']}: {inst['hook_hash']}")
+        lines.append(f"    identified: {ident}")
+        if inst["flags"] is None:
+            lines.append("    install flags: not rendered by this node build")
+        else:
+            fnames = H.flag_names(inst["flags"])
+            lines.append(f"    install flags: {inst['flags']}"
+                         + (f" ({', '.join(fnames)})" if fnames else ""))
+        if inst["parameters_decoded"]:
+            lines.append("    parameters:")
+            lines.extend(_params_lines(inst["parameters_decoded"]))
+        warning = (collected.get("definition_warnings") or {}).get(
+            inst["hook_hash"])
+        lines.extend(_definition_lines(inst["definition"], warning))
+    return "\n".join(lines)
+
+
+def render_verify(collected):
+    lines = [f"account: {collected['account']}  ({collected['network']})"]
+    if not collected["installs"]:
+        lines.append("no hooks installed — nothing to verify")
+        return "\n".join(lines)
+    for inst in collected["installs"]:
+        reg = inst["registry"]
+        if reg is None:
+            verdict = "UNKNOWN"
+            detail = ("not in the registry. Unknown is not the same as "
+                      "malicious — it means the hash has not been matched "
+                      "to published, reviewed source. Do not trust it "
+                      "until it is.")
+        else:
+            verdict = reg["evidence"]
+            detail = reg["source"]
+        lines.append(f"  slot {inst['slot']}: {inst['hook_hash']}")
+        lines.append(f"    {verdict} — {detail}")
+    return "\n".join(lines)
+
+
+EVIDENCE_EXPLAIN = {
+    H.EVIDENCE_VERIFIED: (
+        "VERIFIED-SOURCE: the published source was compiled with the "
+        "documented toolchain and the resulting hash matches this hook "
+        "exactly — the code on-chain is the code you can read."),
+    H.EVIDENCE_OBSERVED: (
+        "OBSERVED: this exact hash was seen installed on real "
+        "accounts, but the code was NOT reproduced from source. "
+        "Identification is by hash and reputation, not verified code."),
+    "UNKNOWN": (
+        "UNKNOWN: not in the known-hooks registry. Unknown is not the "
+        "same as malicious — most hooks are unknown. It means nobody "
+        "has matched this hash to published, reviewed source yet."),
+}
+
+
+def explain_lines_for_hook(hook_hash, definition, reg):
+    """Plain-language explanation of one hook. Normie first."""
+    lines = []
+    if reg:
+        lines.append(f"{reg['name']}")
+        lines.append(f"  {reg['summary']}")
+        lines.append(f"  evidence: {EVIDENCE_EXPLAIN[reg['evidence']]}")
+        fires = reg["fires_on"]
+        lines.append(f"  fires on: {', '.join(H.tt_name(t) for t in fires)}")
+        lines.append(f"  emits: {reg['emits']}")
+        lines.append(f"  can it reject your transactions? "
+                     f"{'yes' if reg['can_reject'] else 'no'}")
+        lines.append(f"  can it move funds? {reg['moves_funds']}")
+        lines.append(f"  notes: {reg['notes']}")
+    else:
+        lines.append(f"Unknown hook {hook_hash}")
+        lines.append(f"  evidence: {EVIDENCE_EXPLAIN['UNKNOWN']}")
+        if definition is not None:
+            fires = H.hookon_names(definition["HookOn"])
+            lines.append(f"  fires on: {', '.join(fires)}")
+            lines.append(
+                "  what it can do: a hook on these triggers can accept "
+                "transactions, roll them back (reject), read its own "
+                "state, and — when it is a strong stakeholder — emit "
+                "transactions of its own. Which of those THIS hook "
+                "does cannot be known from the outside. Hash-verify "
+                "it against published source before trusting it.")
+        else:
+            lines.append(
+                "  no HookDefinition found on this network, so even "
+                "its trigger set cannot be decoded here.")
+    return lines
+
+
+def render_explain_account(collected):
+    lines = [f"Hooks on {collected['account']} ({collected['network']}):",
+             ""]
+    if not collected["installs"]:
+        lines.append("No hooks are installed on this account. Nothing "
+                     "is watching or touching its transactions.")
+        return "\n".join(lines)
+    for inst in collected["installs"]:
+        lines.append(f"— slot {inst['slot']} —")
+        lines.extend(explain_lines_for_hook(
+            inst["hook_hash"], inst["definition"], inst["registry"]))
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+# -------------------------------------------------------------- commands
+
+def _network(args):
+    try:
+        return H.Network(args.network)
+    except H.RpcError as exc:
+        die(str(exc))
+
+
+def cmd_inspect(args):
+    net = _network(args)
+    try:
+        collected = H.collect_account(net, args.account)
+    except H.RpcError as exc:
+        die(str(exc), code=1)
+    if args.json:
+        slim = {**collected}
+        slim["installs"] = [
+            {k: v for k, v in inst.items() if k != "definition"}
+            | {"definition": ({k: v for k, v in (inst["definition"] or {}).items()
+                               if k != "CreateCode"}
+                              if inst["definition"] else None)}
+            for inst in collected["installs"]]
+        print(json.dumps(slim, indent=2))
+    else:
+        print(render_inspect(collected))
+    return 0
+
+
+def cmd_verify(args):
+    net = _network(args)
+    try:
+        collected = H.collect_account(net, args.account)
+    except H.RpcError as exc:
+        die(str(exc), code=1)
+    print(render_verify(collected))
+    return 0
+
+
+def cmd_explain(args):
+    target = args.target
+    net = _network(args)
+    if len(target) == 64 and all(c in "0123456789abcdefABCDEF" for c in target):
+        hook_hash = target.upper()
+        reg = H.lookup_hook(hook_hash)
+        definition = None
+        try:
+            definition = H.fetch_hook_definition(net, hook_hash)
+        except H.RpcError as exc:
+            die(str(exc), code=1)
+        print("\n".join(explain_lines_for_hook(hook_hash, definition, reg)))
+        return 0
+    try:
+        collected = H.collect_account(net, target)
+    except H.RpcError as exc:
+        die(str(exc), code=1)
+    print(render_explain_account(collected))
+    return 0
+
+
+def cmd_registry(args):
+    if args.json:
+        print(json.dumps(H.REGISTRY, indent=2))
+        return 0
+    for e in H.REGISTRY:
+        fires = ", ".join(H.tt_name(t) for t in e["fires_on"])
+        print(f"{e['id']}  [{e['evidence']}]")
+        print(f"  {e['name']}")
+        print(f"  hash: {e['hook_hash']}")
+        if e.get("sha256"):
+            print(f"  sha256: {e['sha256']}")
+        print(f"  fires on: {fires}")
+        print(f"  source: {e['source']}")
+        print()
+    return 0
+
+
+def cmd_scaffold(args):
+    dst = Path(args.directory)
+    if dst.exists() and any(dst.iterdir()):
+        die(f"{dst} exists and is not empty — refusing to overwrite")
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(TEMPLATE_DIR, dst, dirs_exist_ok=True)
+    print(f"scaffolded a new hook project in {dst}:")
+    for p in sorted(dst.rglob("*")):
+        if p.is_file():
+            print(f"  {p.relative_to(dst)}")
+    print("\nnext steps:")
+    print(f"  1. edit {dst}/hook.c — your hook logic (guard pattern is in place)")
+    print(f"  2. build it:  xahau-hooks build {dst}/hook.c")
+    print("  3. testnet-install it with tools/install-testnet.js (testnet ONLY)")
+    return 0
+
+
+def find_compiler():
+    """Resolve a hooks-compiler command prefix, or None."""
+    env = os.environ.get("HOOKS_COMPILER")
+    if env:
+        return env.split()
+    local = REPO_ROOT / "tools" / "node_modules" / ".bin" / "hooks-compiler"
+    if local.exists():
+        return [str(local)]
+    on_path = shutil.which("hooks-compiler")
+    if on_path:
+        return [on_path]
+    if shutil.which("npx"):
+        return ["npx", "--yes", f"hooks-compiler@{HOOKS_COMPILER_VERSION}"]
+    return None
+
+
+def build_hook(source_path):
+    """Compile source.c in a temp dir; return (size, sha256, hook_hash).
+
+    The .wasm exists only inside the temp dir and is deleted with it —
+    it is never written into this repo (Mike's ruling, 2026-12-04).
+    """
+    source = Path(source_path)
+    if not source.exists():
+        die(f"no such source file: {source}")
+    compiler = find_compiler()
+    if compiler is None:
+        die("hooks-compiler not found. Run `cd tools && npm install` "
+            "in this repo, or set HOOKS_COMPILER=/path/to/hooks-compiler.")
+    with tempfile.TemporaryDirectory(prefix="xahau-hooks-build-") as td:
+        work = Path(td)
+        shutil.copy(source, work / source.name)
+        out = work / "out.wasm"
+        cmd = compiler + ["build", source.name, "-I", str(INCLUDE_DIR),
+                          "-o", str(out), "-Oz"]
+        proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
+        if proc.returncode != 0 or not out.exists():
+            sys.stderr.write(proc.stdout or "")
+            sys.stderr.write(proc.stderr or "")
+            die(f"hooks-compiler failed (exit {proc.returncode})", code=1)
+        wasm = out.read_bytes()
+    return len(wasm), H.sha256_hex(wasm), H.hook_hash_of_wasm(wasm)
+
+
+def cmd_build(args):
+    size, sha256, hook_hash = build_hook(args.source)
+    print(f"source: {args.source}")
+    print(f"size: {size} bytes")
+    print(f"sha256: {sha256}")
+    print(f"hookhash: {hook_hash}")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="xahau-hooks",
+        description="Xahau Hooks companion: inspect, verify, explain, "
+                    "scaffold and build hooks. Read-only on mainnet; "
+                    "installs are testnet-only (tools/install-testnet.js).")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("inspect", help="list an account's hooks, decoded")
+    p.add_argument("account")
+    p.add_argument("--network", default=H.DEFAULT_NETWORK,
+                   choices=sorted(H.NETWORKS))
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_inspect)
+
+    p = sub.add_parser("verify", help="registry evidence class per hook")
+    p.add_argument("account")
+    p.add_argument("--network", default=H.DEFAULT_NETWORK,
+                   choices=sorted(H.NETWORKS))
+    p.set_defaults(fn=cmd_verify)
+
+    p = sub.add_parser("explain", help="plain-language hook summary")
+    p.add_argument("target", help="an account address or a 64-hex HookHash")
+    p.add_argument("--network", default=H.DEFAULT_NETWORK,
+                   choices=sorted(H.NETWORKS))
+    p.set_defaults(fn=cmd_explain)
+
+    p = sub.add_parser("registry", help="list the known-hooks registry")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_registry)
+
+    p = sub.add_parser("scaffold", help="start a new hook project")
+    p.add_argument("directory")
+    p.set_defaults(fn=cmd_scaffold)
+
+    p = sub.add_parser("build", help="compile a hook; print size + hashes")
+    p.add_argument("source")
+    p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("version", help="print the skill version")
+    p.set_defaults(fn=lambda a: (print(H.__version__), 0)[1])
+
+    args = parser.parse_args(argv)
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

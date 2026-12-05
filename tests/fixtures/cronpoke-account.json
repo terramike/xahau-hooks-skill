@@ -1,0 +1,67 @@
+{
+ "network": "testnet",
+ "account": "rffPYLJHRoZ6yRdFJh7p31pRZTdK1wXUkv",
+ "account_objects": {
+  "account": "rffPYLJHRoZ6yRdFJh7p31pRZTdK1wXUkv",
+  "account_objects": [
+   {
+    "Account": "rffPYLJHRoZ6yRdFJh7p31pRZTdK1wXUkv",
+    "Flags": 0,
+    "Hooks": [
+     {
+      "Hook": {
+       "HookHash": "42774ACF8F4D35625D9910BFC7F812434E020633E6913E0814EF1D66BE9322F9"
+      }
+     }
+    ],
+    "LedgerEntryType": "Hook",
+    "OwnerNode": "0",
+    "PreviousTxnID": "A094FE5393489D1212EA7DFE59A8BE37712A37ECB9BDB47D0F6A68267383C37D",
+    "PreviousTxnLgrSeq": 14648013,
+    "index": "97D43A5A544901BE86232A8E32E48DB3FD66C7AE49093E7D88D31FDF284D0706"
+   }
+  ],
+  "ledger_hash": "2EB79AD795B576823CAE925C14BBB9E15D2E5D02B1B66E4A6E31A704CC5DC906",
+  "ledger_index": 14648336,
+  "status": "success",
+  "validated": true
+ },
+ "account_info": {
+  "account_data": {
+   "Account": "rffPYLJHRoZ6yRdFJh7p31pRZTdK1wXUkv",
+   "AccountIndex": "c70e",
+   "Balance": "997969916",
+   "Flags": 33554432,
+   "LedgerEntryType": "AccountRoot",
+   "OwnerCount": 1,
+   "PreviousTxnID": "0D62531198CD3E7DAFF9D67EDD3D869C22DAB5FB1F07F46F50C567A722AD9C8F",
+   "PreviousTxnLgrSeq": 14648075,
+   "Sequence": 849765676,
+   "TouchCount": "7",
+   "index": "C1238AE87361C2B80277CD5E517BBA3A514E528524DBA7CC19EF779FEAD37EDF"
+  },
+  "account_flags": {
+   "allowTrustLineClawback": false,
+   "defaultRipple": false,
+   "depositAuth": false,
+   "disableMasterKey": false,
+   "disallowIncomingCheck": false,
+   "disallowIncomingNFTokenOffer": false,
+   "disallowIncomingPayChan": false,
+   "disallowIncomingRemit": false,
+   "disallowIncomingTrustline": false,
+   "disallowIncomingXRP": false,
+   "globalFreeze": false,
+   "noFreeze": false,
+   "passwordSpent": false,
+   "requireAuthorization": false,
+   "requireDestinationTag": false,
+   "tshCollect": true,
+   "uriTokenIssuer": false
+  },
+  "ledger_hash": "2EB79AD795B576823CAE925C14BBB9E15D2E5D02B1B66E4A6E31A704CC5DC906",
+  "ledger_index": 14648336,
+  "status": "success",
+  "validated": true
+ }
+}

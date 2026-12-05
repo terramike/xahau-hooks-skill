@@ -1,0 +1,10 @@
+# Xahau Hooks Skill — gitignore
+# Mike's ruling (2026-12-04): NO compiled hook binaries in this repo, ever.
+# Hooks are distributed as C source + hashes; build locally, the .wasm
+# stays on your machine.
+*.wasm
+
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

@@ -1,0 +1,46 @@
+{
+ "network": "mainnet",
+ "hook_hash": "9412F4761288A46A9FE963E8BD9B459F267B2629217FAAFCFFA71C3EB7717828",
+ "ledger_entry": {
+  "Fee": "4855",
+  "Flags": 0,
+  "HookApiVersion": 0,
+  "HookCallbackFee": "6",
+  "HookHash": "9412F4761288A46A9FE963E8BD9B459F267B2629217FAAFCFFA71C3EB7717828",
+  "HookNamespace": "5B0A299FEA5C42439ED8F2B1520F14CB4E21CF421C9424A3442D050DA0FCD134",
+  "HookOn": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF7FFFFFFFFFFFFFFFFFFFFFFFF",
+  "HookParameters": [
+   {
+    "HookParameter": {
+     "HookParameterName": "44414F414343",
+     "HookParameterValue": "0A9598483C971B13A5A2AB0C44CDBCD0A56EB315"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "434F52454E53",
+     "HookParameterValue": "F8951F87DA2CCF6C5A5E353D457CFE1E6CA3B595521BEAB2ECEAF8B1A7ABC67B"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "51554F52554D",
+     "HookParameterValue": "00000001"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "53474E31",
+     "HookParameterValue": "AD69CD6DF83273D041E3E5CE9FA2DA5AD282AE3E"
+    }
+   }
+  ],
+  "HookSetTxnID": "EFB53151BE329B5CAE2960D1116EF3CD078AC1BA07D699A1ECE8C7A7FA9B9DDB",
+  "LedgerEntryType": "HookDefinition",
+  "PreviousTxnID": "59D5BC5332DE9D69FF984F6868A92694040B94B040F89A31203E12FDE04B7312",
+  "PreviousTxnLgrSeq": 27634943,
+  "ReferenceCount": "d",
+  "index": "B0B3867DF8B17B027A1B12BB5CC52334B2E42A3FAA5EC13DE0BEEA54EF31FD59",
+  "CreateCodeBytes": 2671
+ }
+}

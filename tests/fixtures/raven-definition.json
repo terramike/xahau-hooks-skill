@@ -1,0 +1,70 @@
+{
+ "network": "mainnet",
+ "hook_hash": "41BDD78F681E9570ABC5247B5701443165C5695A59EDF2945112F60E49F0B454",
+ "ledger_entry": {
+  "Fee": "29587",
+  "Flags": 0,
+  "HookApiVersion": 0,
+  "HookCallbackFee": "9",
+  "HookHash": "41BDD78F681E9570ABC5247B5701443165C5695A59EDF2945112F60E49F0B454",
+  "HookNamespace": "092CDA390B47416151199357C71B71D07DBC1FC70A57399D2C91FE246691112C",
+  "HookOn": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF77FFFFFFFFFFFFFFFFFBFFFFE",
+  "HookParameters": [
+   {
+    "HookParameter": {
+     "HookParameterName": "524547414343",
+     "HookParameterValue": "08D1E44DE78C0BC0C0D583EFEB84A7827F922FDF"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "5245474E53",
+     "HookParameterValue": "344273669F1DD5813CBB3BB508BCE812D13037EEC3E6B17885545DE7ABBA2159"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D494E535441545553",
+     "HookParameterValue": "03"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "4D494E414745",
+     "HookParameterValue": "11E1A300"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "46525A434359",
+     "HookParameterValue": "0000000000000000000000004C58480000000000"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "414C4C4F574F4E4C59",
+     "HookParameterValue": "00"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "41444D494E",
+     "HookParameterValue": "B7F97B20F40EA3E1C587D5CCE6FE21CA7243389E"
+    }
+   },
+   {
+    "HookParameter": {
+     "HookParameterName": "564947414745",
+     "HookParameterValue": "11E1A300"
+    }
+   }
+  ],
+  "HookSetTxnID": "2EE0295BE45BD9925646953E9F421B34EC08B87B1BFF9424DD534C384B4ED994",
+  "LedgerEntryType": "HookDefinition",
+  "PreviousTxnID": "62E0B07E95464C47DD4B12274756B4767380AAFE479BCB1CF2759E58BB4EA13B",
+  "PreviousTxnLgrSeq": 27657578,
+  "ReferenceCount": "40",
+  "index": "F83C6A96909ABFB419053725D2FA718E46EDE7A3D25D62C84E47A9F2D239A6D1",
+  "CreateCodeBytes": 30924
+ }
+}

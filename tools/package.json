@@ -1,0 +1,1 @@
+{"dependencies":{"hooks-compiler":"0.2.0","xahau":"4.3.0"},"description":"Node tooling for the Xahau Hooks Skill: hooks-compiler (build) and xahau.js (testnet-only installs). Run `npm install` here once.","name":"xahau-hooks-skill-tools","private":true,"version":"0.1.0"}
