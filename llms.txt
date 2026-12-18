@@ -6,6 +6,7 @@
 
 - Repository: https://github.com/terramike/xahau-hooks-skill
 - Skill file: [SKILL.md](SKILL.md) — the knowledge base (hook model, triggers, Cron mechanics, emitted transactions, trap rules) and CLI manual
+- Registry: [REGISTRY.md](REGISTRY.md) — the known-hooks registry; [registry.json](registry.json) is the same data as fetchable JSON (schema `xahau-known-hooks/1`) for tools, explorers and agents
 - Guide: [CRON-GUIDE.md](CRON-GUIDE.md) — Xahau Cron practically: the three-part key (hsfCOLLECT + asfTshCollect + HookOn), CronSet anatomy, and the fail-closed auto-claim pattern, with testnet receipts
 - Quickstart: [QUICKSTART.md](QUICKSTART.md)
 

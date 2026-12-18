@@ -296,3 +296,6 @@ Default network is `xahau` (mainnet, read-only). Everything except
   loop with mock runtime and artifact provenance.
 - Official: Hooks Builder (https://builder.xahau.network) and the
   Hooks docs (https://xahau.network/docs/hooks/).
+- The registry in this repo is also published as fetchable JSON
+  (registry.json, schema xahau-known-hooks/1) — see REGISTRY.md.
+  It is generated from the CLI registry; never edit it by hand.

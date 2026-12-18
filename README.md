@@ -86,6 +86,13 @@ xahau-hooks build my-first-hook/hook.c
   reads, deterministic-build reproduction, and the installer's
   refusal tests.
 
+## Registry
+
+- [`REGISTRY.md`](REGISTRY.md) — the known-hooks registry,
+  human-readable; [`registry.json`](registry.json) is the same
+  data as fetchable JSON (schema `xahau-known-hooks/1`),
+  generated from the CLI registry by `tools/export-registry.py`.
+
 ## Guides
 
 - [`CRON-GUIDE.md`](CRON-GUIDE.md) — Xahau Cron practically:
