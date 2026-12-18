@@ -288,6 +288,9 @@ Default network is `xahau` (mainnet, read-only). Everything except
 
 ## Related skills and resources
 
+- The book: Xahau, Built in the Open (https://terramike369.gitbook.io/xahau-hooks) — both
+  skills, the known-hooks registry and the guides.
+
 - Sibling: xahau-agent-skill
   (https://github.com/terramike/xahau-agent-skill) — propose-only
   agent writes via Xaman phone tap; never installs Hooks.

@@ -112,6 +112,9 @@ xahau-hooks build my-first-hook/hook.c
 
 ## Related work
 
+- [Xahau, Built in the Open](https://terramike369.gitbook.io/xahau-hooks) — the book: both Xahau
+  skills, the known-hooks registry and the guides, on GitBook.
+
 - [xahau-agent-skill](https://github.com/terramike/xahau-agent-skill)
   — the sibling agent skill: propose-only Xahau payments, claims and
   Remits signed by phone tap in Xaman. It never installs Hooks; this

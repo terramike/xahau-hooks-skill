@@ -1,5 +1,7 @@
 # Xahau Hooks Skill
 
+> The book (both Xahau skills, the registry, the guides): https://terramike369.gitbook.io/xahau-hooks
+>
 > A companion Agent Skill for Xahau Hooks: inspect, verify and explain the Hooks installed on any Xahau account against a registry of known Hooks, plus a testnet-only build/install workflow. Companion to the propose-only xahau-agent-skill.
 
 ## Overview
