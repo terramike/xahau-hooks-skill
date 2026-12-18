@@ -114,6 +114,9 @@ xahau-hooks build my-first-hook/hook.c
 
 - [Xahau, Built in the Open](https://terramike369.gitbook.io/xahau-hooks) — the book: both Xahau
   skills, the known-hooks registry and the guides, on GitBook.
+- [This skill's wiki](https://github.com/terramike/xahau-hooks-skill/wiki)
+  — the GitHub-native mirror: the registry, the Cron guide,
+  AutoClaim, safety.
 
 - [xahau-agent-skill](https://github.com/terramike/xahau-agent-skill)
   — the sibling agent skill: propose-only Xahau payments, claims and
