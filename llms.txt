@@ -1,0 +1,31 @@
+# Xahau Hooks Skill
+
+> A companion Agent Skill for Xahau Hooks: inspect, verify and explain the Hooks installed on any Xahau account against a registry of known Hooks, plus a testnet-only build/install workflow. Companion to the propose-only xahau-agent-skill.
+
+## Overview
+
+- Repository: https://github.com/terramike/xahau-hooks-skill
+- Skill file: [SKILL.md](SKILL.md) — the knowledge base (hook model, triggers, Cron mechanics, emitted transactions, trap rules) and CLI manual
+- Guide: [CRON-GUIDE.md](CRON-GUIDE.md) — Xahau Cron practically: the three-part key (hsfCOLLECT + asfTshCollect + HookOn), CronSet anatomy, and the fail-closed auto-claim pattern, with testnet receipts
+- Quickstart: [QUICKSTART.md](QUICKSTART.md)
+
+## Commands
+
+- `xahau-hooks inspect <account> [--network]` — list installed hooks with decoded triggers (via the HookDefinition entry) and registry identification
+- `xahau-hooks verify <account>` — classify each hook VERIFIED-SOURCE / OBSERVED / UNKNOWN
+- `xahau-hooks explain <account|hash>` — plain-language summary of what a hook can do
+- `xahau-hooks registry` — list known-hooks registry entries with evidence classes
+- `xahau-hooks scaffold <dir>` / `xahau-hooks build <source.c>` — hook project template and hooks-compiler build (temp dir; no .wasm is ever written into the repo)
+- `tools/install-testnet.js` — testnet-only SetHook installer; hard-refuses any other network in code
+
+## Safety model
+
+- No mainnet installs, ever, in this skill. No seeds or mainnet keys are handled.
+- Hooks are distributed as C source + hashes; verification is hash-based with explicit evidence classes.
+
+## Related
+
+- [xahau-agent-skill](https://github.com/terramike/xahau-agent-skill) — propose-only Xahau agent skill (payments, claims, Remits via Xaman phone tap; never installs Hooks)
+- [xahau-hooks-dev](https://github.com/XRPDomains/xahau-hooks-dev) — XRPDomains' deep Hook development skill (mock runtime, guard diagnostics, provenance)
+- [Hooks Builder](https://builder.xahau.network) — official browser IDE for Hooks (testnet)
+- [Xahau Hooks docs](https://xahau.network/docs/hooks/)

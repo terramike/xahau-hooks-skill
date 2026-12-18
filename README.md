@@ -86,6 +86,12 @@ xahau-hooks build my-first-hook/hook.c
   reads, deterministic-build reproduction, and the installer's
   refusal tests.
 
+## Guides
+
+- [`CRON-GUIDE.md`](CRON-GUIDE.md) — Xahau Cron practically:
+  the three-part key, CronSet anatomy, and the fail-closed
+  auto-claim pattern, with live testnet receipts.
+
 ## Honest limitations
 
 - Public Xahau nodes truncate large responses on some network
