@@ -97,6 +97,27 @@ xahau-hooks build my-first-hook/hook.c
 - Cron's production cadence (a ~30-day claim cycle) is proven by
   mechanism at a 60-second testnet cadence, not by waiting 30 days.
 
+## Related work
+
+- [xahau-agent-skill](https://github.com/terramike/xahau-agent-skill)
+  — the sibling agent skill: propose-only Xahau payments, claims and
+  Remits signed by phone tap in Xaman. It never installs Hooks; this
+  skill is how you inspect and verify the Hooks on any account.
+- [xahau-hooks-dev](https://github.com/XRPDomains/xahau-hooks-dev)
+  (XRPDomains) — a deep Hook *development* skill: project scaffolding,
+  an offline mock runtime, guard-budget diagnostics and artifact
+  provenance. Complementary to this one: they focus on building
+  Hooks; this skill focuses on identifying and verifying Hooks
+  already on the ledger.
+- [Hooks Builder](https://builder.xahau.network) — the official
+  browser IDE for developing and testnet-deploying Hooks, with five
+  teaching templates (Starter, Firewall, Notary, Carbon, Peggy).
+- [Xahau Hooks docs](https://xahau.network/docs/hooks/) — the
+  official documentation.
+- [One Xahau Hooks Toolkit](https://onexah.io/hooks) — installs
+  BA-cron and the Odin's Eye Raven; both are entries in this skill's
+  registry.
+
 ## License
 
 MIT — see `LICENSE`.

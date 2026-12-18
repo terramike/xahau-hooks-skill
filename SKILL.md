@@ -285,3 +285,14 @@ Default network is `xahau` (mainnet, read-only). Everything except
    OBSERVED.
 8. No .wasm in the repo. Source + hashes travel; binaries are
    built locally and verified against the hashes.
+
+## Related skills and resources
+
+- Sibling: xahau-agent-skill
+  (https://github.com/terramike/xahau-agent-skill) — propose-only
+  agent writes via Xaman phone tap; never installs Hooks.
+- Development companion: XRPDomains' xahau-hooks-dev
+  (https://github.com/XRPDomains/xahau-hooks-dev) — deep build/review
+  loop with mock runtime and artifact provenance.
+- Official: Hooks Builder (https://builder.xahau.network) and the
+  Hooks docs (https://xahau.network/docs/hooks/).
